@@ -1,5 +1,10 @@
 # BFSI Lakehouse Migration Harness
 
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![PySpark](https://img.shields.io/badge/PySpark-3.5%2B-E25A1C?logo=apachespark&logoColor=white)
+![Domain](https://img.shields.io/badge/Domain-BFSI%20ETL%20Migration-0A66C2)
+![Data](https://img.shields.io/badge/Data-100%25%20Synthetic-2EA043)
+
 Reference patterns translating core **Ab Initio** graph components into clean, deterministic **PySpark** equivalents for banking and financial services (BFSI) migrations.
 
 ## Core Pattern Matrix
@@ -12,12 +17,6 @@ Reference patterns translating core **Ab Initio** graph components into clean, d
 | **Partition-by-Key** | `df.repartition(n, "key")` | Separates in-memory hash routing (MFS equivalent) from physical disk partitioning (`write.partitionBy("txn_date")`). Never disk-partition by high-cardinality `account_id`. |
 | **Dedup-Sorted** | `Window` + `row_number()` | Never rely on `dropDuplicates()` when survival order (`first`/`last`) matters; split `rn == 1` (`out`) and `rn > 1` (`dup`) for auditability. |
 
-# BFSI Lakehouse Migration Harness
-
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![PySpark](https://img.shields.io/badge/PySpark-3.5%2B-E25A1C?logo=apachespark&logoColor=white)
-![Domain](https://img.shields.io/badge/Domain-BFSI%20ETL%20Migration-0A66C2)
-![Data](https://img.shields.io/badge/Data-100%25%20Synthetic-2EA043)
 
 A structured reference harness that maps **core Ab Initio graph components and XFR/DML syntax** to clean, deterministic, production-grade **PySpark** equivalents for banking, financial services, and insurance (BFSI) lakehouse migrations.
 
